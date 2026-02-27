@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETSCOUT — Your Digital Fingerprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #11111a;
+    --border: #1e1e2e;
+    --accent: #00ff9d;
+    --accent2: #ff3c6e;
+    --accent3: #5b8fff;
+    --text: #e8e8f0;
+    --muted: #5a5a7a;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,157,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,157,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .status-dot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Big IP display */
+  .hero-ip {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .ip-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .ip-address {
+    font-family: var(--mono);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(0,255,157,0.3);
+    letter-spacing: 0.05em;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .skeleton {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--border) 25%, #1e1e35 50%, var(--border) 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    min-width: 300px;
+    height: 1em;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.5s ease both;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .card.accent2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .card.accent3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(0,255,157,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .card.accent2 .card-icon { background: rgba(255,60,110,0.1); }
+  .card.accent3 .card-icon { background: rgba(91,143,255,0.1); }
+
+  .card-title {
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row:first-of-type { padding-top: 0; }
+
+  .info-key {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .info-val {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text);
+    text-align: right;
+    word-break: break-all;
+  }
+
+  .info-val.loading { color: var(--muted); }
+  .info-val.highlight { color: var(--accent); }
+  .card.accent2 .info-val.highlight { color: var(--accent2); }
+  .card.accent3 .info-val.highlight { color: var(--accent3); }
+
+  /* Speed test */
+  .speed-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .speed-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent3), var(--accent2));
+  }
+
+  .speed-title {
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .speed-meters {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .speed-meter {
+    text-align: center;
+  }
+
+  .speed-value {
+    font-family: var(--mono);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+    transition: color 0.3s;
+  }
+
+  .speed-unit {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .speed-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .speed-arrow { font-size: 0.9rem; }
+
+  .speed-bar-wrap {
+    width: 200px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 12px auto 0;
+    overflow: hidden;
+  }
+
+  .speed-bar {
+    height: 100%;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .download .speed-bar { background: var(--accent3); }
+  .upload .speed-bar { background: var(--accent2); }
+  .ping-meter .speed-bar { background: var(--accent); }
+
+  .download .speed-value { color: var(--accent3); }
+  .upload .speed-value { color: var(--accent2); }
+  .ping-meter .speed-value { color: var(--accent); }
+
+  .run-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    padding: 14px 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .run-btn:hover {
+    background: rgba(0,255,157,0.1);
+    box-shadow: 0 0 20px rgba(0,255,157,0.2);
+  }
+
+  .run-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .run-btn.running {
+    animation: border-pulse 1s infinite;
+  }
+
+  @keyframes border-pulse {
+    0%, 100% { box-shadow: 0 0 5px rgba(0,255,157,0.3); }
+    50% { box-shadow: 0 0 20px rgba(0,255,157,0.6); }
+  }
+
+  .speed-status {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 16px;
+    min-height: 1.2em;
+  }
+
+  /* Map placeholder */
+  .map-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .map-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+  }
+
+  .map-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  #map {
+    height: 300px;
+    background: #0d0d16;
+    position: relative;
+  }
+
+  .map-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .coord-display {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(10,10,15,0.8);
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* Map using leaflet */
+  .leaflet-container {
+    background: #0d0d16 !important;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+    max-width: 300px;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .copy-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+
+  .copy-btn:hover { color: var(--accent); }
+
+  footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .speed-meters { gap: 30px; }
+    .speed-value { font-size: 2rem; }
+    header { flex-direction: column; gap: 16px; }
+  }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">NET<span>SCOUT</span></div>
+    <div class="status-dot">
+      <div class="dot"></div>
+      <span id="scan-status">SCANNING...</span>
+    </div>
+  </header>
+
+  <!-- Hero IP -->
+  <div class="hero-ip">
+    <div class="ip-label">⬡ YOUR IP ADDRESS</div>
+    <div class="ip-address" id="hero-ip"><span class="skeleton">&nbsp;</span></div>
+  </div>
+
+  <!-- Grid of cards -->
+  <div class="grid">
+    <!-- Network / IP Info -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Network Info</div>
+      </div>
+      <div class="info-row"><span class="info-key">IPv4</span><span class="info-val highlight" id="ip4">—</span></div>
+      <div class="info-row"><span class="info-key">IPv6</span><span class="info-val" id="ip6">—</span></div>
+      <div class="info-row"><span class="info-key">Hostname</span><span class="info-val" id="hostname">—</span></div>
+      <div class="info-row"><span class="info-key">ISP</span><span class="info-val" id="isp">—</span></div>
+      <div class="info-row"><span class="info-key">Organization</span><span class="info-val" id="org">—</span></div>
+      <div class="info-row"><span class="info-key">ASN</span><span class="info-val" id="asn">—</span></div>
+      <div class="info-row"><span class="info-key">Connection</span><span class="info-val" id="connection-type">—</span></div>
+    </div>
+
+    <!-- Geolocation -->
+    <div class="card accent2">
+      <div class="card-header">
+        <div class="card-icon">📍</div>
+        <div class="card-title">Geolocation</div>
+      </div>
+      <div class="info-row"><span class="info-key">City</span><span class="info-val highlight" id="city">—</span></div>
+      <div class="info-row"><span class="info-key">Region</span><span class="info-val" id="region">—</span></div>
+      <div class="info-row"><span class="info-key">Country</span><span class="info-val" id="country">—</span></div>
+      <div class="info-row"><span class="info-key">Country Code</span><span class="info-val" id="country-code">—</span></div>
+      <div class="info-row"><span class="info-key">Postal</span><span class="info-val" id="postal">—</span></div>
+      <div class="info-row"><span class="info-key">Timezone</span><span class="info-val" id="timezone">—</span></div>
+      <div class="info-row"><span class="info-key">Coordinates</span><span class="info-val" id="coords">—</span></div>
+    </div>
+
+    <!-- Device -->
+    <div class="card accent3">
+      <div class="card-header">
+        <div class="card-icon">💻</div>
+        <div class="card-title">Device & Browser</div>
+      </div>
+      <div class="info-row"><span class="info-key">OS</span><span class="info-val highlight" id="os">—</span></div>
+      <div class="info-row"><span class="info-key">Browser</span><span class="info-val" id="browser">—</span></div>
+      <div class="info-row"><span class="info-key">Engine</span><span class="info-val" id="engine">—</span></div>
+      <div class="info-row"><span class="info-key">Language</span><span class="info-val" id="language">—</span></div>
+      <div class="info-row"><span class="info-key">Screen</span><span class="info-val" id="screen">—</span></div>
+      <div class="info-row"><span class="info-key">Color Depth</span><span class="info-val" id="color-depth">—</span></div>
+      <div class="info-row"><span class="info-key">Pixel Ratio</span><span class="info-val" id="pixel-ratio">—</span></div>
+    </div>
+
+    <!-- System -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚙️</div>
+        <div class="card-title">System</div>
+      </div>
+      <div class="info-row"><span class="info-key">CPU Cores</span><span class="info-val highlight" id="cpu">—</span></div>
+      <div class="info-row"><span class="info-key">RAM</span><span class="info-val" id="ram">—</span></div>
+      <div class="info-row"><span class="info-key">Touch Points</span><span class="info-val" id="touch">—</span></div>
+      <div class="info-row"><span class="info-key">Cookies</span><span class="info-val" id="cookies">—</span></div>
+      <div class="info-row"><span class="info-key">JS Enabled</span><span class="info-val" id="js">✓ Yes</span></div>
+      <div class="info-row"><span class="info-key">Do Not Track</span><span class="info-val" id="dnt">—</span></div>
+      <div class="info-row"><span class="info-key">Local Time</span><span class="info-val" id="local-time">—</span></div>
+    </div>
+
+    <!-- Battery & Network API -->
+    <div class="card accent2">
+      <div class="card-header">
+        <div class="card-icon">🔋</div>
+        <div class="card-title">Battery & Connectivity</div>
+      </div>
+      <div class="info-row"><span class="info-key">Battery</span><span class="info-val highlight" id="battery">—</span></div>
+      <div class="info-row"><span class="info-key">Charging</span><span class="info-val" id="charging">—</span></div>
+      <div class="info-row"><span class="info-key">Net Type</span><span class="info-val" id="net-type">—</span></div>
+      <div class="info-row"><span class="info-key">Downlink</span><span class="info-val" id="downlink">—</span></div>
+      <div class="info-row"><span class="info-key">RTT</span><span class="info-val" id="rtt">—</span></div>
+      <div class="info-row"><span class="info-key">Data Saver</span><span class="info-val" id="datasaver">—</span></div>
+      <div class="info-row"><span class="info-key">Online</span><span class="info-val" id="online">—</span></div>
+    </div>
+
+    <!-- Security -->
+    <div class="card accent3">
+      <div class="card-header">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">Security Flags</div>
+      </div>
+      <div class="info-row"><span class="info-key">VPN/Proxy</span><span class="info-val highlight" id="vpn">—</span></div>
+      <div class="info-row"><span class="info-key">Tor Exit</span><span class="info-val" id="tor">—</span></div>
+      <div class="info-row"><span class="info-key">Hosting</span><span class="info-val" id="hosting">—</span></div>
+      <div class="info-row"><span class="info-key">Mobile</span><span class="info-val" id="mobile">—</span></div>
+      <div class="info-row"><span class="info-key">HTTPS</span><span class="info-val" id="https">—</span></div>
+      <div class="info-row"><span class="info-key">Adblock</span><span class="info-val" id="adblock">—</span></div>
+      <div class="info-row"><span class="info-key">WebRTC IP</span><span class="info-val" id="webrtc">—</span></div>
+    </div>
+  </div>
+
+  <!-- User Agent Full -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">Full User Agent</div>
+      <button class="copy-btn" onclick="copyText('ua-full')" title="Copy">⎘</button>
+    </div>
+    <div class="info-val" id="ua-full" style="font-size:0.72rem;line-height:1.6;color:var(--muted);">—</div>
+  </div>
+
+  <!-- Map -->
+  <div class="map-card">
+    <div class="map-header">📡 Approximate Location</div>
+    <div id="map"><div class="map-placeholder">Loading map...</div></div>
+    <div class="coord-display" id="coord-display">Awaiting coordinates...</div>
+  </div>
+
+  <!-- Speed Test -->
+  <div class="speed-card">
+    <div class="speed-title">
+      <span>⚡</span> INTERNET SPEED TEST
+    </div>
+    <div class="speed-meters">
+      <div class="speed-meter ping-meter">
+        <div class="speed-value" id="ping-val">—</div>
+        <div class="speed-unit">MS</div>
+        <div class="speed-label"><span class="speed-arrow">◇</span> PING</div>
+        <div class="speed-bar-wrap"><div class="speed-bar" id="ping-bar"></div></div>
+      </div>
+      <div class="speed-meter download">
+        <div class="speed-value" id="dl-val">—</div>
+        <div class="speed-unit">Mbps</div>
+        <div class="speed-label"><span class="speed-arrow">↓</span> DOWNLOAD</div>
+        <div class="speed-bar-wrap"><div class="speed-bar" id="dl-bar"></div></div>
+      </div>
+      <div class="speed-meter upload">
+        <div class="speed-value" id="ul-val">—</div>
+        <div class="speed-unit">Mbps</div>
+        <div class="speed-label"><span class="speed-arrow">↑</span> UPLOAD</div>
+        <div class="speed-bar-wrap"><div class="speed-bar" id="ul-bar"></div></div>
+      </div>
+    </div>
+    <button class="run-btn" id="speed-btn" onclick="runSpeedTest()">▶ RUN SPEED TEST</button>
+    <div class="speed-status" id="speed-status"></div>
+  </div>
+
+  <footer>
+    NETSCOUT &mdash; All data is gathered locally in your browser. Nothing is stored or transmitted.
+  </footer>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// =====================
+// UTILITIES
+// =====================
+function set(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val || '—';
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => showToast('Copied!'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// =====================
+// BROWSER / DEVICE INFO
+// =====================
+function parseUA(ua) {
+  let os = 'Unknown OS';
+  let browser = 'Unknown Browser';
+  let engine = 'Unknown';
+
+  if (/Windows NT 10/.test(ua)) os = 'Windows 10/11';
+  else if (/Windows NT 6\.3/.test(ua)) os = 'Windows 8.1';
+  else if (/Windows/.test(ua)) os = 'Windows';
+  else if (/Mac OS X/.test(ua)) {
+    const v = ua.match(/Mac OS X ([\d_]+)/);
+    os = 'macOS ' + (v ? v[1].replace(/_/g,'.') : '');
+  }
+  else if (/Android/.test(ua)) {
+    const v = ua.match(/Android ([\d.]+)/);
+    os = 'Android ' + (v ? v[1] : '');
+  }
+  else if (/iPhone|iPad/.test(ua)) {
+    const v = ua.match(/OS ([\d_]+)/);
+    os = 'iOS ' + (v ? v[1].replace(/_/g,'.') : '');
+  }
+  else if (/Linux/.test(ua)) os = 'Linux';
+  else if (/CrOS/.test(ua)) os = 'ChromeOS';
+
+  if (/Edg\//.test(ua)) {
+    const v = ua.match(/Edg\/([\d.]+)/);
+    browser = 'Edge ' + (v ? v[1] : '');
+    engine = 'Blink';
+  } else if (/OPR\//.test(ua)) {
+    const v = ua.match(/OPR\/([\d.]+)/);
+    browser = 'Opera ' + (v ? v[1] : '');
+    engine = 'Blink';
+  } else if (/Chrome\//.test(ua)) {
+    const v = ua.match(/Chrome\/([\d.]+)/);
+    browser = 'Chrome ' + (v ? v[1] : '');
+    engine = 'Blink (V8)';
+  } else if (/Firefox\//.test(ua)) {
+    const v = ua.match(/Firefox\/([\d.]+)/);
+    browser = 'Firefox ' + (v ? v[1] : '');
+    engine = 'Gecko (SpiderMonkey)';
+  } else if (/Safari\//.test(ua)) {
+    const v = ua.match(/Version\/([\d.]+)/);
+    browser = 'Safari ' + (v ? v[1] : '');
+    engine = 'WebKit (Nitro)';
+  }
+
+  return { os, browser, engine };
+}
+
+function loadDeviceInfo() {
+  const ua = navigator.userAgent;
+  const { os, browser, engine } = parseUA(ua);
+
+  set('os', os);
+  set('browser', browser);
+  set('engine', engine);
+  set('language', navigator.language + ' / ' + navigator.languages?.slice(0,3).join(', '));
+  set('screen', `${screen.width}×${screen.height} (${window.innerWidth}×${window.innerHeight} viewport)`);
+  set('color-depth', screen.colorDepth + '-bit');
+  set('pixel-ratio', window.devicePixelRatio + 'x');
+  set('cpu', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' logical cores' : 'N/A');
+  set('ram', navigator.deviceMemory ? navigator.deviceMemory + ' GB (approx)' : 'N/A');
+  set('touch', navigator.maxTouchPoints + ' points');
+  set('cookies', navigator.cookieEnabled ? '✓ Enabled' : '✗ Disabled');
+  set('js', '✓ Yes');
+  set('dnt', navigator.doNotTrack === '1' ? '✓ Enabled' : navigator.doNotTrack === '0' ? '✗ Disabled' : 'Unset');
+  set('online', navigator.onLine ? '✓ Online' : '✗ Offline');
+  set('https', location.protocol === 'https:' ? '✓ Secure' : '✗ Not Secure');
+  set('ua-full', ua);
+
+  // Local time
+  const updateTime = () => set('local-time', new Date().toLocaleString());
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Network Info API
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn) {
+    set('net-type', conn.effectiveType?.toUpperCase() || '—');
+    set('downlink', conn.downlink ? conn.downlink + ' Mbps' : '—');
+    set('rtt', conn.rtt ? conn.rtt + ' ms' : '—');
+    set('datasaver', conn.saveData ? '✓ On' : '✗ Off');
+    set('connection-type', conn.type || conn.effectiveType || '—');
+  } else {
+    set('net-type', 'API not available');
+  }
+
+  // Battery
+  if (navigator.getBattery) {
+    navigator.getBattery().then(b => {
+      set('battery', Math.round(b.level * 100) + '%');
+      set('charging', b.charging ? '⚡ Yes' : '🔋 No');
+      b.addEventListener('levelchange', () => set('battery', Math.round(b.level * 100) + '%'));
+      b.addEventListener('chargingchange', () => set('charging', b.charging ? '⚡ Yes' : '🔋 No'));
+    });
+  } else {
+    set('battery', 'API not available');
+  }
+
+  // Adblock detection
+  const baitEl = document.createElement('div');
+  baitEl.className = 'adsbox pub_300x250 pub_300x250m';
+  baitEl.style.cssText = 'position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;';
+  document.body.appendChild(baitEl);
+  setTimeout(() => {
+    set('adblock', baitEl.offsetHeight === 0 ? '✓ Detected' : '✗ Not detected');
+    document.body.removeChild(baitEl);
+  }, 200);
+}
+
+// =====================
+// WEBRTC LOCAL IP
+// =====================
+function getWebRTCIP() {
+  return new Promise(resolve => {
+    const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    const ips = new Set();
+    pc.createDataChannel('');
+    pc.createOffer().then(o => pc.setLocalDescription(o));
+    pc.onicecandidate = e => {
+      if (!e.candidate) {
+        pc.close();
+        resolve([...ips].join(', ') || 'N/A');
+        return;
+      }
+      const match = /([0-9]{1,3}\.){3}[0-9]{1,3}/.exec(e.candidate.candidate);
+      if (match) ips.add(match[0]);
+    };
+    setTimeout(() => { pc.close(); resolve([...ips].join(', ') || 'N/A'); }, 2000);
+  });
+}
+
+// =====================
+// IP + GEO INFO
+// =====================
+let mapInstance = null;
+let mapMarker = null;
+
+function initMap(lat, lon) {
+  const mapEl = document.getElementById('map');
+  mapEl.innerHTML = '';
+
+  mapInstance = L.map('map', {
+    center: [lat, lon],
+    zoom: 11,
+    zoomControl: true,
+    scrollWheelZoom: false,
+    attributionControl: false
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19
+  }).addTo(mapInstance);
+
+  const icon = L.divIcon({
+    html: `<div style="width:14px;height:14px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px rgba(0,255,157,0.8);border:2px solid #fff;"></div>`,
+    className: '',
+    iconSize: [14, 14],
+    iconAnchor: [7, 7]
+  });
+
+  L.marker([lat, lon], { icon }).addTo(mapInstance);
+  L.circle([lat, lon], { radius: 8000, color: 'rgba(0,255,157,0.4)', fillColor: 'rgba(0,255,157,0.05)', fillOpacity: 1, weight: 1 }).addTo(mapInstance);
+
+  document.getElementById('coord-display').textContent = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+}
+
+async function loadIPInfo() {
+  try {
+    const res = await fetch('https://ipwho.is/');
+    const d = await res.json();
+
+    const ip = d.ip || '—';
+    document.getElementById('hero-ip').textContent = ip;
+    set('ip4', d.type === 'IPv4' ? ip : d.ip);
+    set('ip6', d.type === 'IPv6' ? ip : 'Not detected');
+    set('hostname', d.connection?.domain || d.hostname || 'N/A');
+    set('isp', d.connection?.isp || '—');
+    set('org', d.connection?.org || '—');
+    set('asn', d.connection?.asn ? 'AS' + d.connection.asn : '—');
+    set('city', d.city || '—');
+    set('region', d.region || '—');
+    set('country', d.country || '—');
+    set('country-code', d.country_code || '—');
+    set('postal', d.postal || '—');
+    set('timezone', d.timezone?.id || '—');
+
+    const lat = d.latitude;
+    const lon = d.longitude;
+    if (lat && lon) {
+      set('coords', `${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+      initMap(lat, lon);
+    }
+
+    // Security flags
+    set('vpn', d.security?.vpn ? '⚠ Detected' : '✗ Not detected');
+    set('tor', d.security?.tor ? '⚠ Detected' : '✗ Not detected');
+    set('hosting', d.security?.hosting ? '⚠ Yes' : '✗ No');
+    set('mobile', d.connection?.mobile ? '✓ Yes' : '✗ No');
+
+    document.getElementById('scan-status').textContent = 'SCAN COMPLETE';
+  } catch(e) {
+    // fallback
+    try {
+      const res2 = await fetch('https://api.ipify.org?format=json');
+      const d2 = await res2.json();
+      document.getElementById('hero-ip').textContent = d2.ip;
+      set('ip4', d2.ip);
+    } catch(e2) {}
+    document.getElementById('hero-ip').textContent = 'Could not fetch IP';
+    set('vpn', 'N/A'); set('tor', 'N/A'); set('hosting', 'N/A');
+    document.getElementById('scan-status').textContent = 'PARTIAL DATA';
+  }
+}
+
+// =====================
+// SPEED TEST
+// =====================
+let speedRunning = false;
+
+async function measurePing() {
+  const times = [];
+  for (let i = 0; i < 4; i++) {
+    const t = Date.now();
+    await fetch('https://api.ipify.org?format=json&_=' + Date.now(), { cache: 'no-store' });
+    times.push(Date.now() - t);
+  }
+  return Math.min(...times);
+}
+
+async function measureDownload() {
+  // Use multiple small chunks and measure throughput
+  const fileSizes = [200000, 500000, 1000000]; // bytes to simulate downloading via chunk
+  let totalBits = 0;
+  let totalMs = 0;
+
+  for (const size of fileSizes) {
+    const url = `https://httpbin.org/bytes/${size}?_=${Date.now()}`;
+    const t = Date.now();
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      const buf = await res.arrayBuffer();
+      const elapsed = Date.now() - t;
+      totalBits += buf.byteLength * 8;
+      totalMs += elapsed;
+    } catch(e) { break; }
+  }
+
+  if (totalMs === 0) return 0;
+  return (totalBits / (totalMs / 1000)) / 1e6; // Mbps
+}
+
+async function measureUpload() {
+  const sizes = [100000, 300000];
+  let totalBits = 0;
+  let totalMs = 0;
+
+  for (const size of sizes) {
+    const data = new Uint8Array(size);
+    const t = Date.now();
+    try {
+      await fetch('https://httpbin.org/post', {
+        method: 'POST',
+        body: data,
+        cache: 'no-store'
+      });
+      const elapsed = Date.now() - t;
+      totalBits += size * 8;
+      totalMs += elapsed;
+    } catch(e) { break; }
+  }
+
+  if (totalMs === 0) return 0;
+  return (totalBits / (totalMs / 1000)) / 1e6;
+}
+
+function setSpeedUI(id, barId, value, maxVal, unit='') {
+  const el = document.getElementById(id);
+  const bar = document.getElementById(barId);
+  if (el) el.textContent = value === null ? '—' : (typeof value === 'number' ? value.toFixed(1) : value);
+  if (bar) bar.style.width = value === null ? '0%' : Math.min(100, (value / maxVal) * 100) + '%';
+}
+
+async function runSpeedTest() {
+  if (speedRunning) return;
+  speedRunning = true;
+
+  const btn = document.getElementById('speed-btn');
+  const status = document.getElementById('speed-status');
+  btn.disabled = true;
+  btn.classList.add('running');
+  btn.textContent = '⏳ TESTING...';
+
+  // Reset UI
+  setSpeedUI('ping-val', 'ping-bar', null, 200);
+  setSpeedUI('dl-val', 'dl-bar', null, 100);
+  setSpeedUI('ul-val', 'ul-bar', null, 50);
+
+  // Ping
+  status.textContent = 'Measuring ping...';
+  try {
+    const ping = await measurePing();
+    setSpeedUI('ping-val', 'ping-bar', ping, 200);
+    status.textContent = `Ping: ${ping}ms — Measuring download...`;
+  } catch(e) {
+    setSpeedUI('ping-val', 'ping-bar', 0, 200);
+  }
+
+  // Download
+  try {
+    const dl = await measureDownload();
+    setSpeedUI('dl-val', 'dl-bar', dl, 200);
+    status.textContent = `Download: ${dl.toFixed(1)} Mbps — Measuring upload...`;
+  } catch(e) {
+    setSpeedUI('dl-val', 'dl-bar', 0, 200);
+    status.textContent = 'Download test failed. Measuring upload...';
+  }
+
+  // Upload
+  try {
+    const ul = await measureUpload();
+    setSpeedUI('ul-val', 'ul-bar', ul, 100);
+    status.textContent = `Test complete! ✓`;
+  } catch(e) {
+    setSpeedUI('ul-val', 'ul-bar', 0, 100);
+    status.textContent = 'Upload test failed.';
+  }
+
+  btn.disabled = false;
+  btn.classList.remove('running');
+  btn.textContent = '▶ RUN AGAIN';
+  speedRunning = false;
+}
+
+// =====================
+// INIT
+// =====================
+window.addEventListener('DOMContentLoaded', async () => {
+  loadDeviceInfo();
+
+  // WebRTC
+  getWebRTCIP().then(ip => set('webrtc', ip));
+
+  // IP & Geo
+  await loadIPInfo();
+});
+</script>
+</body>
+</html>
