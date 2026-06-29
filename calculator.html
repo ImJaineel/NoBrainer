@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gen Z Age Calculator</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600&display=swap');
 
         * {
             margin: 0;
@@ -93,19 +93,10 @@
             border-color: #dc3545;
         }
 
-        .date-selectors {
-            display: flex;
-            gap: 10px;
-        }
-
-        .date-selectors .select-group {
-            flex: 1;
-        }
-
         button {
             width: 100%;
             padding: 12px;
-            background-color: #dc3545; /* Reddish pink from video */
+            background-color: #dc3545; /* Reddish pink */
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -120,7 +111,6 @@
             background-color: #c82333;
         }
 
-        /* Small responsive adjustment */
         @media (max-width: 420px) {
             .container {
                 width: 90%;
@@ -144,7 +134,7 @@
             <label for="day">Date</label>
             <select id="day">
                 <option value="" disabled selected>Select Day</option>
-                </select>
+            </select>
         </div>
 
         <div class="form-group">
@@ -170,7 +160,7 @@
             <label for="year">Year</label>
             <select id="year">
                 <option value="" disabled selected>Select Year</option>
-                </select>
+            </select>
         </div>
 
         <button onclick="calculateAge()">Calculate Age</button>
@@ -226,22 +216,33 @@
             resultBox.className = 'result-box';
             resultBox.style.display = 'block';
 
-            // Logic for the specific messages seen in the video
-            if (year >= 2001) { // (age < 30) {
-                // Young (Green Box)
+            // New logic based on exact requested thresholds
+            if (age <= 18) {
+                // Upto 18 (Green Box)
                 resultBox.classList.add('result-success');
-                resultBox.innerHTML = `👋 <strong>${name}</strong>, you are ${age} years old.<br>Chill bro, life just started 😎`;
-            } else if (year < 2001 && year > 1997) { // (age >= 30 && age < 50) {
-                // Middle Age (Yellow/Warning Box)
+                resultBox.innerHTML = `👶 <strong>${name}</strong>, you are ${age} years old.<br>Too young! Enjoy your childhood 🎮`;
+            } 
+            else if (age <= 25) {
+                // Upto 25 (Green Box)
+                resultBox.classList.add('result-success');
+                resultBox.innerHTML = `✨ <strong>${name}</strong>, you are ${age} years old.<br>Ok ok, you are doing fine. ✨`;
+            } 
+            else if (age <= 30) {
+                // Upto 30 (Yellow Box)
                 resultBox.classList.add('result-warning');
-                resultBox.innerHTML = `😐 <strong>${name}</strong>, you are ${age} years old.<br>You are officially an old now 💀`;
-            } else {
-                // Old (Red/Danger Box)
+                resultBox.innerHTML = `⏳ <strong>${name}</strong>, you are ${age} years old.<br>A little bit old but ok 😐`;
+            } 
+            else if (age <= 35) {
+                // Upto 35 (Yellow Box)
+                resultBox.classList.add('result-warning');
+                resultBox.innerHTML = `💀 <strong>${name}</strong>, you are ${age} years old.<br>Getting old, not so ok...`;
+            } 
+            else {
+                // Above 35 (Red Box)
                 resultBox.classList.add('result-danger');
-                resultBox.innerHTML = `😵 <strong>${name}</strong>, you are ${age} years old.<br>You are toooooo much old. Please stop wasting our server resources, stop counting your age. 🙏`;
+                resultBox.innerHTML = `😵 <strong>${name}</strong>, you are ${age} years old.<br>Too old! Don't waste our server resources, stop counting your age. 🙏`;
             }
         }
     </script>
 </body>
-
 </html>
