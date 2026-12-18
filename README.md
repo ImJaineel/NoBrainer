@@ -45,4 +45,4 @@ git clone https://github.com/ImJaineel/NoBrainer.git
 Open any `.html` file in your browser, or use the [GitHub Pages site](https://imjaineel.github.io/NoBrainer/).
 
 ## 📄 License
-MIT — fork, modify, and use as you like.
+See [LICENSE](LICENSE) for details.
