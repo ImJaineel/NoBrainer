@@ -3,57 +3,42 @@
 A collection of simple, useful, and fun web-based tools and utilities built with pure HTML, CSS, and JavaScript. All tools are self-contained, responsive, and designed for quick use.
 
 ## 🚀 Live Demo
-You can access all these tools directly via GitHub Pages:  
-**[Page Link](https://imjaineel.github.io/NoBrainer/)**
+**[Open the site](https://imjaineel.github.io/NoBrainer/)**
 
 ---
 
 ## 🛠️ Tools & Utilities
 
-### 1. **Work From Office (WFO) Planner** 💼
-A utility tool designed to help manage or plan work-related tasks and office schedules.
-* **File**: [`wfo.html`](./wfo.html)
-* **Best for**: Organizing your weekly office routine and tracking productivity.
+<!-- TOOLS:START -->
+_Auto-generated — 8 tools. Do not edit this section by hand._
 
-### 2. **Age Calculator** 🧮
-A clean, functional calculator for calculating age.
-* **File**: [`calculator.html`](./calculator.html)
-* **Features**: calculate age with a responsive UI.
-
-### 3. **Valentine's Interactive** ❤️
-A fun, interactive web page created for Valentine's Day.
-* **File**: [`valentine.html`](./valentine.html)
-* **✨ Personalization**: You can customize the name in the URL! 
-  * Add `?name=YourName` to the end of the URL.
-  * **Example**: `.../valentine.html?name=Jaineel`
-* **Description**: A lighthearted interactive experience built with simple JS logic.
-
-### 4. **Mahashivratri Special** 🕉️
-An interactive greeting or informational page dedicated to the Mahashivratri festival.
-* **File**: [`mahashivratri.html`](./mahashivratri.html)
-* **Assets**: Includes dedicated resources in the `/mahashivratri-assets` folder.
-
-### 5. **Banana Tool** 🍌
-A fun, interactive banana-themed application or game.
-* **File**: [`banana.html`](./banana.html)
-* **Description**: A "no-brainer" interactive experiment for quick entertainment.
+| Tool | Live | Source | Description | Updated |
+|---|---|---|---|---|
+| Interactive Banana | [Open](https://imjaineel.github.io/NoBrainer/banana.html) | [`banana.html`](https://github.com/ImJaineel/NoBrainer/blob/main/banana.html) | — | 2026-02-12 |
+| Gen Z Age Calculator | [Open](https://imjaineel.github.io/NoBrainer/calculator.html) | [`calculator.html`](https://github.com/ImJaineel/NoBrainer/blob/main/calculator.html) | — | 2026-06-29 |
+| Drone Show | [Open](https://imjaineel.github.io/NoBrainer/drone-show.html) | [`drone-show.html`](https://github.com/ImJaineel/NoBrainer/blob/main/drone-show.html) | — | 2026-12-18 |
+| Language of Love | [Open](https://imjaineel.github.io/NoBrainer/language-of-love.html) | [`language-of-love.html`](https://github.com/ImJaineel/NoBrainer/blob/main/language-of-love.html) | — | 2026-12-18 |
+| Maha Shivratri Special \| Har Har Mahadev | [Open](https://imjaineel.github.io/NoBrainer/mahashivratri.html) | [`mahashivratri.html`](https://github.com/ImJaineel/NoBrainer/blob/main/mahashivratri.html) | — | 2026-02-15 |
+| NETSCOUT — Your Digital Fingerprint | [Open](https://imjaineel.github.io/NoBrainer/netscout.html) | [`netscout.html`](https://github.com/ImJaineel/NoBrainer/blob/main/netscout.html) | — | 2026-02-27 |
+| Be My Valentine? | [Open](https://imjaineel.github.io/NoBrainer/valentine.html) | [`valentine.html`](https://github.com/ImJaineel/NoBrainer/blob/main/valentine.html) | — | 2026-02-14 |
+| WFO Calculator \| Terminal | [Open](https://imjaineel.github.io/NoBrainer/wfo.html) | [`wfo.html`](https://github.com/ImJaineel/NoBrainer/blob/main/wfo.html) | — | 2026-02-12 |
+<!-- TOOLS:END -->
 
 ---
+
+## ➕ Adding a new tool
+1. Drop a new `.html` file in the repo (subfolders work too).
+2. Give it a good `<title>` and, optionally, `<meta name="description" content="What it does">`.
+3. Push to `main` — the table above updates itself.
 
 ## 💻 Tech Stack
-* **HTML5**: Semantic structure and content.
-* **CSS3**: Custom styling and responsive design.
-* **JavaScript (ES6+)**: Logic, interactivity, and URL parameter handling.
-* **Zero Dependencies**: No frameworks or external libraries required—fast and lightweight.
+HTML5 · CSS3 · JavaScript (ES6+) · zero dependencies.
 
 ## 📖 How to Use
-1.  **Locally**: Clone the repository and open any `.html` file in your preferred web browser.
-    ```bash
-    git clone [https://github.com/ImJaineel/NoBrainer.git](https://github.com/ImJaineel/NoBrainer.git)
-    ```
-2.  **Web**: Visit the [GitHub Pages link](https://imjaineel.github.io/NoBrainer/) to use them instantly.
-
----
+```bash
+git clone https://github.com/ImJaineel/NoBrainer.git
+```
+Open any `.html` file in your browser, or use the [GitHub Pages site](https://imjaineel.github.io/NoBrainer/).
 
 ## 📄 License
-This project is licensed under the MIT License. Feel free to fork, modify, and use these tools as you like!
+MIT — fork, modify, and use as you like.
