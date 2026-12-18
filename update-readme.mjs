@@ -35,7 +35,7 @@ const decode = (s) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 
-const esc = (s) => s.replace(/\|/g, "\\|");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function meta(html, file) {
   const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
@@ -64,16 +64,30 @@ const files = walk(root)
 const rows = files.map((file) => {
   const { title, desc } = meta(readFileSync(join(root, file), "utf8"), file);
   const url = file.split("/").map(encodeURIComponent).join("/");
-  return `| ${esc(title)} | [Open](${PAGES_URL}/${url}) | [\`${file}\`](${REPO_URL}/blob/${BRANCH}/${url}) | ${esc(desc) || "—"} | ${lastUpdated(file)} |`;
+  return [
+    "<tr>",
+    `<td><b>${esc(title)}</b></td>`,
+    `<td><a href="${PAGES_URL}/${url}">Open</a></td>`,
+    `<td><a href="${REPO_URL}/blob/${BRANCH}/${url}"><code>${esc(file)}</code></a></td>`,
+    `<td>${esc(desc) || "&mdash;"}</td>`,
+    `<td>${lastUpdated(file)}</td>`,
+    "</tr>",
+  ].join("");
 });
 
+// NOTE: an HTML table renders identically on github.com and on the GitHub Pages
+// (Jekyll/kramdown) site, unlike Markdown pipe tables. Keep it free of blank lines.
 const block = [
   START,
-  `_Auto-generated — ${files.length} tool${files.length === 1 ? "" : "s"}. Do not edit this section by hand._`,
+  `<p><em>Auto-generated &mdash; ${files.length} tool${files.length === 1 ? "" : "s"}. Do not edit this section by hand.</em></p>`,
   "",
-  "| Tool | Live | Source | Description | Updated |",
-  "|---|---|---|---|---|",
+  "<table>",
+  "<thead><tr><th>Tool</th><th>Live</th><th>Source</th><th>Description</th><th>Updated</th></tr></thead>",
+  "<tbody>",
   ...rows,
+  "</tbody>",
+  "</table>",
+  "",
   END,
 ].join("\n");
 

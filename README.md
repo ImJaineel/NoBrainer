@@ -10,18 +10,22 @@ A collection of simple, useful, and fun web-based tools and utilities built with
 ## 🛠️ Tools & Utilities
 
 <!-- TOOLS:START -->
-_Auto-generated — 8 tools. Do not edit this section by hand._
+<p><em>Auto-generated &mdash; 8 tools. Do not edit this section by hand.</em></p>
 
-| Tool | Live | Source | Description | Updated |
-|---|---|---|---|---|
-| Interactive Banana | [Open](https://imjaineel.github.io/NoBrainer/banana.html) | [`banana.html`](https://github.com/ImJaineel/NoBrainer/blob/main/banana.html) | — | 2026-02-12 |
-| Gen Z Age Calculator | [Open](https://imjaineel.github.io/NoBrainer/calculator.html) | [`calculator.html`](https://github.com/ImJaineel/NoBrainer/blob/main/calculator.html) | — | 2026-06-29 |
-| Drone Show | [Open](https://imjaineel.github.io/NoBrainer/drone-show.html) | [`drone-show.html`](https://github.com/ImJaineel/NoBrainer/blob/main/drone-show.html) | — | 2026-12-18 |
-| Language of Love | [Open](https://imjaineel.github.io/NoBrainer/language-of-love.html) | [`language-of-love.html`](https://github.com/ImJaineel/NoBrainer/blob/main/language-of-love.html) | — | 2026-12-18 |
-| Maha Shivratri Special \| Har Har Mahadev | [Open](https://imjaineel.github.io/NoBrainer/mahashivratri.html) | [`mahashivratri.html`](https://github.com/ImJaineel/NoBrainer/blob/main/mahashivratri.html) | — | 2026-02-15 |
-| NETSCOUT — Your Digital Fingerprint | [Open](https://imjaineel.github.io/NoBrainer/netscout.html) | [`netscout.html`](https://github.com/ImJaineel/NoBrainer/blob/main/netscout.html) | — | 2026-02-27 |
-| Be My Valentine? | [Open](https://imjaineel.github.io/NoBrainer/valentine.html) | [`valentine.html`](https://github.com/ImJaineel/NoBrainer/blob/main/valentine.html) | — | 2026-02-14 |
-| WFO Calculator \| Terminal | [Open](https://imjaineel.github.io/NoBrainer/wfo.html) | [`wfo.html`](https://github.com/ImJaineel/NoBrainer/blob/main/wfo.html) | — | 2026-02-12 |
+<table>
+<thead><tr><th>Tool</th><th>Live</th><th>Source</th><th>Description</th><th>Updated</th></tr></thead>
+<tbody>
+<tr><td><b>Interactive Banana</b></td><td><a href="https://imjaineel.github.io/NoBrainer/banana.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/banana.html"><code>banana.html</code></a></td><td>&mdash;</td><td>2026-02-12</td></tr>
+<tr><td><b>Gen Z Age Calculator</b></td><td><a href="https://imjaineel.github.io/NoBrainer/calculator.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/calculator.html"><code>calculator.html</code></a></td><td>&mdash;</td><td>2026-06-29</td></tr>
+<tr><td><b>Drone Show</b></td><td><a href="https://imjaineel.github.io/NoBrainer/drone-show.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/drone-show.html"><code>drone-show.html</code></a></td><td>&mdash;</td><td>2026-12-18</td></tr>
+<tr><td><b>Language of Love</b></td><td><a href="https://imjaineel.github.io/NoBrainer/language-of-love.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/language-of-love.html"><code>language-of-love.html</code></a></td><td>&mdash;</td><td>2026-12-18</td></tr>
+<tr><td><b>Maha Shivratri Special | Har Har Mahadev</b></td><td><a href="https://imjaineel.github.io/NoBrainer/mahashivratri.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/mahashivratri.html"><code>mahashivratri.html</code></a></td><td>&mdash;</td><td>2026-02-15</td></tr>
+<tr><td><b>NETSCOUT — Your Digital Fingerprint</b></td><td><a href="https://imjaineel.github.io/NoBrainer/netscout.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/netscout.html"><code>netscout.html</code></a></td><td>&mdash;</td><td>2026-02-27</td></tr>
+<tr><td><b>Be My Valentine?</b></td><td><a href="https://imjaineel.github.io/NoBrainer/valentine.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/valentine.html"><code>valentine.html</code></a></td><td>&mdash;</td><td>2026-02-14</td></tr>
+<tr><td><b>WFO Calculator | Terminal</b></td><td><a href="https://imjaineel.github.io/NoBrainer/wfo.html">Open</a></td><td><a href="https://github.com/ImJaineel/NoBrainer/blob/main/wfo.html"><code>wfo.html</code></a></td><td>&mdash;</td><td>2026-02-12</td></tr>
+</tbody>
+</table>
+
 <!-- TOOLS:END -->
 
 ---
