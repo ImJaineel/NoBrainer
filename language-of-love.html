@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Language of Love</title>
+<meta name="claude:search" content="An animated 3D pink flower that blooms out of thousands of tiny “I love you” phrases in 117 languages. Drag to rotate, zoom, and replay the bloom. A reel-style text art piece.">
+<style>
+:root{color-scheme:dark;--bg:#0a0a12;--ink:#fff;--pink:#ffc2d1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;touch-action:none}
+.ui{position:fixed;left:0;right:0;z-index:2;text-align:center;pointer-events:none;text-shadow:0 2px 12px #000,0 0 4px #000}
+#top{top:0;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 0}
+#title{font-size:14px;color:var(--pink)}
+#count{margin-top:6px;font-size:clamp(14px,4vw,18px);font-variant-numeric:tabular-nums}
+#bottom{bottom:0;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 16px)}
+#pov{margin:0 auto;max-width:24em;font-weight:800;font-size:clamp(17px,4.8vw,23px);line-height:1.3}
+#quote{margin:10px auto;max-width:30em;font:italic clamp(14px,3.8vw,17px)/1.4 Georgia,serif;color:var(--pink);opacity:0;transition:opacity 2s}
+#quote.on{opacity:1}
+button{pointer-events:auto;background:#ffffff14;color:var(--ink);border:1px solid #ff8fab88;border-radius:30px;padding:8px 20px;font:inherit;font-size:14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="ui" id="top"><div id="title">Language_of_Love</div><div id="count">0 sentences • 0 languages</div></div>
+<div class="ui" id="bottom">
+  <p id="pov">pov: i wrote “i love you” 22,000 times... in 117 languages</p>
+  <p id="quote">“Love has no language, yet every language knows how to express it.”</p>
+  <button id="replay">↻ Replay</button>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+// [language, "I love you"]
+const LANGS = [
+["English","I love you"],["Hindi","मैं तुमसे प्यार करता हूँ"],["Marathi","माझं तुझ्यावर प्रेम आहे"],["Bengali","আমি তোমাকে ভালোবাসি"],["Tamil","நான் உன்னை காதலிக்கிறேன்"],["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],["Gujarati","હું તને પ્રેમ કરું છું"],["Punjabi","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],["Urdu","مجھے تم سے محبت ہے"],["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
+["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["Odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["Assamese","মই তোমাক ভাল পাওঁ"],["Nepali","म तिमीलाई माया गर्छु"],["Sinhala","මම ඔයාට ආදරෙයි"],["Sanskrit","त्वयि स्निह्यामि"],["Konkani","हांव तुजो मोग करतां"],["Sindhi","مان توسان پيار ڪريان ٿو"],["Maithili","हम अहाँसँ प्रेम करैत छी"],["Bhojpuri","हम तोहसे प्यार करेनी"],
+["Arabic","أنا أحبك"],["Persian","دوستت دارم"],["Pashto","زه تا سره مینه لرم"],["Kurdish","Ez ji te hez dikim"],["Hebrew","אני אוהב אותך"],["Yiddish","איך האָב דיך ליב"],["Turkish","Seni seviyorum"],["Azerbaijani","Mən səni sevirəm"],["Uzbek","Men seni sevaman"],["Kazakh","Мен сені жақсы көремін"],
+["Kyrgyz","Мен сени сүйөм"],["Turkmen","Men seni söýýärin"],["Tatar","Мин сине яратам"],["Uyghur","مەن سىزنى ياخشى كۆرىمەن"],["Tajik","Ман туро дӯст медорам"],["Mongolian","Би чамд хайртай"],["Mandarin","我爱你"],["Cantonese","我鍾意你"],["Japanese","愛してる"],["Korean","사랑해"],
+["Vietnamese","Anh yêu em"],["Thai","ฉันรักคุณ"],["Lao","ຂ້ອຍຮັກເຈົ້າ"],["Khmer","ខ្ញុំស្រលាញ់អ្នក"],["Burmese","ငါမင်းကိုချစ်တယ်"],["Tibetan","ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད"],["Indonesian","Aku cinta kamu"],["Malay","Saya cintakan awak"],["Tagalog","Mahal kita"],["Cebuano","Gihigugma tika"],
+["Ilocano","Ay-ayatenka"],["Hiligaynon","Palangga ta ka"],["Javanese","Aku tresna kowe"],["Sundanese","Abdi bogoh ka anjeun"],["Hawaiian","Aloha wau iā ʻoe"],["Samoan","Ou te alofa ia te oe"],["Tongan","ʻOku ou ʻofa atu"],["Maori","Kei te aroha au i a koe"],["Fijian","Au domoni iko"],["Tahitian","Ua here vau ia oe"],
+["Russian","Я тебя люблю"],["Ukrainian","Я тебе кохаю"],["Belarusian","Я цябе кахаю"],["Polish","Kocham cię"],["Czech","Miluji tě"],["Slovak","Ľúbim ťa"],["Slovenian","Ljubim te"],["Croatian","Volim te"],["Serbian","Волим те"],["Bosnian","Volim te"],
+["Macedonian","Те сакам"],["Bulgarian","Обичам те"],["Romanian","Te iubesc"],["Hungarian","Szeretlek"],["Greek","Σ’ αγαπώ"],["Albanian","Të dua"],["Lithuanian","Aš tave myliu"],["Latvian","Es tevi mīlu"],["Estonian","Ma armastan sind"],["Finnish","Rakastan sinua"],
+["Swedish","Jag älskar dig"],["Norwegian","Jeg elsker deg"],["Danish","Jeg elsker dig"],["Icelandic","Ég elska þig"],["Faroese","Eg elski teg"],["German","Ich liebe dich"],["Dutch","Ik hou van je"],["Afrikaans","Ek is lief vir jou"],["Frisian","Ik hâld fan dy"],["Luxembourgish","Ech hunn dech gär"],
+["French","Je t’aime"],["Spanish","Te quiero"],["Portuguese","Eu te amo"],["Italian","Ti amo"],["Catalan","T’estimo"],["Galician","Quérote"],["Basque","Maite zaitut"],["Latin","Te amo"],["Esperanto","Mi amas vin"],["Irish","Gráím thú"],
+["Scottish Gaelic","Tha gaol agam ort"],["Welsh","Rwy’n dy garu di"],["Breton","Da garout a ran"],["Maltese","Inħobbok"],["Armenian","Ես քեզ սիրում եմ"],["Georgian","მე შენ მიყვარხარ"],["Amharic","እወድሃለሁ"],["Tigrinya","የፍቅረካ እየ"],["Somali","Waan ku jecelahay"],["Swahili","Nakupenda"],
+["Zulu","Ngiyakuthanda"],["Xhosa","Ndiyakuthanda"],["Yoruba","Mo nífẹ̀ẹ́ rẹ"],["Igbo","A hụrụ m gị n’anya"],["Hausa","Ina son ka"],["Shona","Ndinokuda"],["Malagasy","Tiako ianao"]
+];
+const TOTAL = 22186, COLS = 4, CW = 512, CH = 64, ROWS = Math.ceil(LANGS.length / COLS);
+
+// One shared texture atlas: each language is drawn once
+const atlas = document.createElement("canvas");
+atlas.width = COLS * CW; atlas.height = ROWS * CH;
+const g = atlas.getContext("2d");
+g.font = "600 40px system-ui, 'Noto Sans', sans-serif";
+g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+g.shadowColor = "#fff"; g.shadowBlur = 5;
+const cells = LANGS.map(([, t], i) => {
+  const x = (i % COLS) * CW, y = Math.floor(i / COLS) * CH;
+  g.fillText(t, x + CW / 2, y + CH / 2, CW - 16);
+  const w = Math.min(g.measureText(t).width + 14, CW);
+  return [(x + (CW - w) / 2) / atlas.width, 1 - (y + CH) / atlas.height, w / atlas.width, w / CH];
+});
+
+THREE.ColorManagement.enabled = false;
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x0a0a12);
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false;
+controls.minDistance = 4; controls.maxDistance = 50;
+controls.target.set(0, -1.6, 0);
+
+// Per-instance data
+const stemN = TOTAL, a = (n) => new Float32Array(stemN * n);
+const S = a(3), B = a(3), F = a(3), C = a(4), U = a(4), T = a(2), H = a(1);
+const rnd = (lo = 0, hi = 1) => lo + Math.random() * (hi - lo);
+const col = (h) => new THREE.Color(h);
+let n = 0;
+function add(f, b, color, alpha, delay, open, size, head) {
+  const i = n++, c = cells[i % cells.length];
+  const r = rnd(9, 20), th = rnd(0, 6.283), y = rnd(-1, 1), q = Math.sqrt(1 - y * y);
+  S.set([r * q * Math.cos(th), r * y, r * q * Math.sin(th)], i * 3);
+  F.set(f, i * 3); B.set(b, i * 3);
+  C.set([color.r, color.g, color.b, alpha], i * 4);
+  U.set(c, i * 4); T.set([delay, open], i * 2); H[i] = size * (Math.random() < .012 ? 2 : 1);
+}
+
+// Petals: rose-curve outline, four layers
+const layers = [
+  // petals, length, lift, share, colour, opening time
+  [8, 5.0, .06, 6200, "#ff477e", 3.6],
+  [7, 4.0, .22, 4700, "#ff6b9d", 4.2],
+  [6, 3.0, .46, 3300, "#ff8fab", 4.8],
+  [5, 2.0, .80, 2000, "#ffc2d1", 5.4]
+];
+const pale = col("#ffc2d1");
+layers.forEach(([k, R, lift, count, hex, open], li) => {
+  for (let j = 0; j < count; j++) {
+    const petal = j % k, edge = Math.random() < .22;
+    let u = Math.pow(Math.random(), .6), v = rnd(-1, 1);
+    if (edge) { if (Math.random() < .7) { v = Math.sign(v); u = rnd(.25, 1); } else u = 1; }
+    const th = petal / k * 6.283 + li * .42 + v * Math.PI / k * 1.12;
+    const rose = Math.pow(Math.max(Math.cos(v * Math.PI / 2 * .94), 0), .45); // r = sin(kθ) lobe
+    const r = .5 + (R - .5) * u * rose;
+    const y = lift * R * u * u + v * v * u * .45 - li * .03 + Math.sin(u * 3.14) * .25 + rnd(-.04, .04);
+    const br = .14 + u * .5;
+    const bud = [Math.cos(th) * r * .24, u * R * .5 - .2, Math.sin(th) * r * .24];
+    const color = edge ? col(hex).lerp(pale, .55) : col(hex).multiplyScalar(.65 + br * .7);
+    add([r * Math.cos(th), y, r * Math.sin(th)], bud, color, edge ? .55 : .34, rnd(0, 2.2), open + rnd(0, .8), rnd(.09, .13), 1);
+  }
+});
+// Center: golden-angle dome
+for (let j = 0; j < 2400; j++) {
+  const q = Math.sqrt((j + .5) / 2400), th = j * 2.39996, r = q * 1.05;
+  const p = [r * Math.cos(th), .25 + .75 * (1 - q * q) + rnd(-.08, .08), r * Math.sin(th)];
+  add(p, p.map(x => x * .35), col(["#ffd23f", "#ffb627", "#ff9f1c", "#ffe066"][j % 4]), .24, rnd(0, 2), 4.5, rnd(.07, .1), 1);
+}
+// Stem and two leaves (not part of the tilted head)
+const curve = new THREE.CatmullRomCurve3([[0, -.1, -.1], [.15, -2, -.5], [-.25, -4.6, -.3], [.2, -8, -.2]].map(p => new THREE.Vector3(...p)));
+const green = () => col(Math.random() < .5 ? "#2ecc71" : "#27ae60");
+for (let j = 0; j < 1600; j++) {
+  const s = Math.random(), p = curve.getPoint(s), th = rnd(0, 6.283);
+  const f = [p.x + Math.cos(th) * .16, p.y, p.z + Math.sin(th) * .16];
+  add(f, f, green(), .36, (1 - s) * 2.8 + rnd(0, .3), 0, rnd(.08, .11), 0);
+}
+const leafCount = TOTAL - n;
+for (let j = 0; j < leafCount; j++) {
+  const side = j % 2 ? 1 : -1, base = curve.getPoint(side > 0 ? .68 : .48);
+  const u = Math.random(), v = Math.random() < .2 ? (Math.random() < .5 ? -1 : 1) : (j % 9 ? rnd(-1, 1) : 0);
+  const w = Math.sin(Math.PI * Math.pow(u, .8)) * .8;
+  const f = [base.x + side * u * 3, base.y + u * 1.5 - u * u * .6 + v * w * .55, base.z + v * w * .75 + u * .4];
+  add(f, f, green(), .34, 1.8 + u * 2 + rnd(0, .4), 0, rnd(.08, .11), 0);
+}
+
+const geo = new THREE.InstancedBufferGeometry();
+const quad = new THREE.PlaneGeometry(1, 1);
+geo.index = quad.index;
+geo.setAttribute("position", quad.attributes.position);
+geo.setAttribute("uv", quad.attributes.uv);
+[["aStart", S, 3], ["aBud", B, 3], ["aFinal", F, 3], ["aColor", C, 4], ["aCell", U, 4], ["aTime", T, 2], ["aSize", H, 1]]
+  .forEach(([name, data, size]) => geo.setAttribute(name, new THREE.InstancedBufferAttribute(data, size)));
+geo.instanceCount = TOTAL;
+
+const tex = new THREE.CanvasTexture(atlas);
+tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const uniforms = {uMap: {value: tex}, uT: {value: 0}, uClock: {value: 0}};
+const mat = new THREE.ShaderMaterial({
+  uniforms, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+  attribute vec3 aStart, aBud, aFinal; attribute vec4 aColor, aCell; attribute vec2 aTime; attribute float aSize;
+  uniform float uT, uClock; varying vec2 vUv; varying vec4 vColor;
+  vec3 tilt(vec3 p){
+    float s = uClock * .12; // head spins about its own axis
+    p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
+    p.yz = mat2(cos(.85), sin(.85), -sin(.85), cos(.85)) * p.yz;
+    return p;
+  }
+  void main(){
+    float arrive = smoothstep(aTime.x, aTime.x + 2.2, uT);
+    float open = smoothstep(aTime.y, aTime.y + 2.8, uT);
+    vec3 p = mix(aBud, aFinal, open);
+    if (aTime.y > 0.) p = tilt(p); // head only; stem and leaves have open = 0
+    p = mix(aStart, p, arrive);
+    p.x += sin(uClock * .8 + p.y * .25) * .035 * (p.y + 8.);
+    vec4 mv = modelViewMatrix * vec4(p, 1.);
+    mv.xy += position.xy * vec2(aCell.w, 1.) * aSize;
+    gl_Position = projectionMatrix * mv;
+    vUv = aCell.xy + uv * vec2(aCell.z, ${(1 / ROWS).toFixed(8)});
+    vColor = vec4(aColor.rgb, aColor.a * arrive);
+  }`,
+  fragmentShader: `
+  uniform sampler2D uMap; varying vec2 vUv; varying vec4 vColor;
+  void main(){
+    float a = texture2D(uMap, vUv).a;
+    if (a < .02) discard;
+    gl_FragColor = vec4(vColor.rgb, min(a * 1.25, 1.) * vColor.a);
+  }`
+});
+const flower = new THREE.Mesh(geo, mat);
+flower.frustumCulled = false;
+scene.add(flower);
+
+// Soft halo behind the bloom
+const halo = document.createElement("canvas"); halo.width = halo.height = 256;
+const h = halo.getContext("2d"), grad = h.createRadialGradient(128, 128, 0, 128, 128, 128);
+grad.addColorStop(0, "rgba(255,71,126,.28)"); grad.addColorStop(1, "rgba(255,71,126,0)");
+h.fillStyle = grad; h.fillRect(0, 0, 256, 256);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(halo), blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false}));
+glow.scale.set(15, 15, 1); glow.renderOrder = -1; scene.add(glow);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  const t = Math.tan(Math.PI / 8), dist = Math.max(8.6 / t, 5.3 / (t * camera.aspect));
+  controls.maxDistance = dist * 1.6;
+  camera.position.set(0, -1.6, dist);
+}
+addEventListener("resize", resize); resize();
+
+const count = document.getElementById("count"), quote = document.getElementById("quote");
+const clock = new THREE.Clock();
+let t = 0;
+document.getElementById("replay").onclick = () => { t = 0; quote.classList.remove("on"); resize(); };
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05);
+  t += dt;
+  uniforms.uT.value = t;
+  uniforms.uClock.value += dt;
+  const k = Math.min(t / 9, 1), e = k * k * (3 - 2 * k);
+  count.textContent = `${Math.round(TOTAL * e).toLocaleString("en-US")} sentences • ${Math.round(LANGS.length * e)} languages`;
+  quote.classList.toggle("on", t > 9.2);
+  flower.rotation.y = Math.sin(uniforms.uClock.value * .25) * .3;
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
